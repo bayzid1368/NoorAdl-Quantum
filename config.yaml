@@ -1,0 +1,58 @@
+# NoorAdl-Quantum Configuration
+
+app:
+  name: "NoorAdl-Quantum"
+  version: "1.0.0"
+  debug: false
+  environment: "production"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: false
+  log_level: "INFO"
+
+security:
+  jwt_secret: "${JWT_SECRET:nooradl_quantum_secure_key_2024}"
+  token_expire_hours: 24
+  cors_origins: ["*"]
+  rate_limit_per_minute: 100
+
+database:
+  modules_path: "./modules"
+  backups_path: "./backups"
+  max_versions_per_module: 50
+
+sandbox:
+  enabled: true
+  type: "docker"  # docker or subprocess
+  docker_image: "python:3.11-slim"
+  memory_limit: "100m"
+  cpu_limit: "0.5"
+  timeout_seconds: 30
+
+improvement:
+  enabled: true
+  max_generations: 3
+  population_size: 5
+  llm_enabled: false
+  llm_mode: "disabled"  # disabled, openai, local
+
+quranic:
+  enabled: true
+  abjad_calculation: true
+  semantic_analysis: true
+  moral_filtering: true
+
+logging:
+  level: "INFO"
+  file: "logs/nooradl.log"
+  max_size_mb: 100
+  backup_count: 5
+  json_format: true
+
+monitoring:
+  prometheus_enabled: true
+  health_check_interval: 60
+  metrics_port: 8000

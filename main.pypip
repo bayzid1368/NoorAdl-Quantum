@@ -1,0 +1,1 @@
+    exit(main())  install uvicorn fastapi python-jose python-multipart prometheus-client psutil docker networkx pyyaml requests websockets aiofiles

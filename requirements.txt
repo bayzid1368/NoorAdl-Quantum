@@ -1,0 +1,11 @@
+psutil
+networkx
+fastapi
+uvicorn
+websockets
+pydantic
+numpy
+setuptools
+requests
+aiofiles
+python-multipart
